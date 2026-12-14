@@ -224,6 +224,8 @@ h1 .accent { color: var(--green); }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   padding: 12px 16px;
   border-bottom: 1px solid var(--line);
   color: var(--muted-2);
@@ -239,6 +241,51 @@ h1 .accent { color: var(--green); }
 .code-head .lights i:nth-child(1) { background: #ff7b72; opacity: .8; }
 .code-head .lights i:nth-child(2) { background: var(--amber); opacity: .8; }
 .code-head .lights i:nth-child(3) { background: var(--green); opacity: .8; }
+
+.code-tabs { display: flex; gap: 4px; }
+
+.code-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-2);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.code-tab:hover { color: var(--text); }
+
+.code-tab.is-active {
+  color: var(--green);
+  background: rgba(126, 231, 135, 0.09);
+  border-color: rgba(126, 231, 135, 0.2);
+}
+
+.copy-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  background: rgba(17, 25, 34, 0.55);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.copy-btn:hover { color: var(--text); border-color: var(--green-soft); }
+.copy-btn.is-copied { color: var(--green); border-color: var(--green-soft); }
+
+pre code [data-token] { font: inherit; }
 
 pre {
   margin: 0;

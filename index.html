@@ -51,12 +51,28 @@
       <div class="code-card" aria-label="uRep quick start">
         <div class="code-head">
           <span class="lights"><i></i><i></i><i></i></span>
-          <span>minimal setup</span>
+          <div class="code-tabs" role="tablist" aria-label="setup mode">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="shell">Shell</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="docker">Docker</button>
+          </div>
+          <button class="copy-btn" type="button" data-copy aria-label="Copy command">Copy</button>
         </div>
-        <pre><code><span class="cmd">urep</span> <span class="flag">--token</span> <span class="str">'9cd1f4c1eee8049b6f5da0ed36773db4'</span> \
+        <div class="code-panel" data-panel="shell">
+          <pre><code><span class="cmd">urep</span> <span class="flag">--token</span> <span class="str">'<span data-token>9cd1f4c1eee8049b6f5da0ed36773db4</span>'</span> \
      <span class="flag">--tag</span> <span class="str">nginx</span> \
      <span class="flag">--path</span> <span class="str">/etc/nginx/nginx.conf</span> \
      <span class="flag">--post-hook</span> <span class="str">'nginx -s reload'</span></code></pre>
+        </div>
+        <div class="code-panel" data-panel="docker" hidden>
+          <pre><code><span class="cmd">docker</span> <span class="flag">run</span> -d --name urep-nginx \
+  <span class="flag">-e</span> <span class="cmd">UREP_TOKEN</span>=<span class="str">'<span data-token>9cd1f4c1eee8049b6f5da0ed36773db4</span>'</span> \
+  <span class="flag">-e</span> <span class="cmd">UREP_TAG</span>=<span class="str">nginx</span> \
+  <span class="flag">-e</span> <span class="cmd">UREP_PATH</span>=<span class="str">/urep/nginx.conf</span> \
+  <span class="flag">-e</span> <span class="cmd">UREP_POST_HOOK</span>=<span class="str">'nginx -s reload'</span> \
+  <span class="flag">-v</span> <span class="str">/etc/nginx/nginx.conf:/urep/nginx.conf</span> \
+  <span class="flag">-v</span> <span class="str">urep-state:/var/lib/urep</span> \
+  <span class="str">urep:latest</span></code></pre>
+        </div>
       </div>
     </section>
 
@@ -247,14 +263,14 @@
             <span>multiple nodes</span>
           </div>
 <pre><code><span class="comment"># node A — 10.0.0.11</span>
-<span class="cmd">urep</span> <span class="flag">--token</span> <span class="str">'cluster-secret'</span> \
+<span class="cmd">urep</span> <span class="flag">--token</span> <span class="str">'<span data-token>cluster-secret</span>'</span> \
      <span class="flag">--prefix</span> <span class="str">web-01</span> \
      <span class="flag">--tag</span> <span class="str">nginx</span> \
      <span class="flag">--path</span> <span class="str">/etc/nginx/nginx.conf</span> \
      <span class="flag">--post-hook</span> <span class="str">'nginx -t &amp;&amp; nginx -s reload'</span>
 
 <span class="comment"># node B — 10.0.0.12 (seeds point at node A)</span>
-<span class="cmd">UREP_TOKEN</span>=<span class="str">'cluster-secret'</span> \
+<span class="cmd">UREP_TOKEN</span>=<span class="str">'<span data-token>cluster-secret</span>'</span> \
 <span class="cmd">UREP_SEEDS</span>=<span class="str">10.0.0.11:7801</span> \
 <span class="cmd">urep</span> <span class="flag">--prefix</span> <span class="str">web-02</span> \
      <span class="flag">--tag</span> <span class="str">nginx</span> \
@@ -297,6 +313,94 @@
       <span><a href="https://github.com/nelebadnjak/urep#readme" target="_blank" rel="noopener">README</a> · <a href="https://github.com/nelebadnjak/urep/blob/master/LICENSE.md" target="_blank" rel="noopener">Apache-2.0</a> · <a href="#top">Back to top</a></span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      // Fresh cluster token on every page load.
+      function randomToken() {
+        var bytes = new Uint8Array(16);
+        if (window.crypto && crypto.getRandomValues) {
+          crypto.getRandomValues(bytes);
+        } else {
+          for (var i = 0; i < bytes.length; i++) {
+            bytes[i] = Math.floor(Math.random() * 256);
+          }
+        }
+        return Array.prototype.map.call(bytes, function (b) {
+          return b.toString(16).padStart(2, '0');
+        }).join('');
+      }
+
+      var token = randomToken();
+      document.querySelectorAll('[data-token]').forEach(function (el) {
+        el.textContent = token;
+      });
+
+      // Tabs inside the first code card.
+      var card = document.querySelector('.code-card');
+      if (card) {
+        var tabs = card.querySelectorAll('.code-tab');
+        var panels = card.querySelectorAll('.code-panel');
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var name = tab.getAttribute('data-tab');
+            tabs.forEach(function (t) {
+              var active = t === tab;
+              t.classList.toggle('is-active', active);
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+              p.hidden = p.getAttribute('data-panel') !== name;
+            });
+          });
+        });
+      }
+
+      // Copy the visible code block.
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var owner = btn.closest('.code-card');
+          var panel = owner && owner.querySelector('.code-panel:not([hidden])');
+          var code = panel && panel.querySelector('code');
+          if (!code) return;
+
+          var text = code.innerText;
+          var done = function () {
+            var prev = btn.textContent;
+            btn.textContent = 'Copied';
+            btn.classList.add('is-copied');
+            setTimeout(function () {
+              btn.textContent = prev;
+              btn.classList.remove('is-copied');
+            }, 1400);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              legacyCopy(text);
+              done();
+            });
+          } else {
+            legacyCopy(text);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
