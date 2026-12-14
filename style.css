@@ -374,6 +374,8 @@ h2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.align-start { align-items: start; }
+
 .card {
   padding: 22px;
   border: 1px solid var(--line);

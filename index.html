@@ -252,11 +252,11 @@
       <h2>One command, either way.</h2>
       <p class="section-intro">
         uRep is a single Python package. Install it with <code>pip</code>, or
-        pull the prebuilt container image if you would rather keep the host
+        run the prebuilt container image if you would rather keep the host
         clean. Both give you the same <code>urep</code> agent.
       </p>
 
-      <div class="grid grid-2">
+      <div class="grid grid-2 align-start">
         <div class="code-card" aria-label="Install with pip">
           <div class="code-head">
             <span class="lights"><i></i><i></i><i></i></span>
@@ -285,7 +285,14 @@
               <span class="copy-label">Copy</span>
             </button>
           </div>
-          <pre><code><span class="cmd">docker</span> <span class="flag">pull</span> <span class="str">ghcr.io/nelebadnjak/urep:0.1</span></code></pre>
+          <pre><code><span class="cmd">docker</span> <span class="flag">run</span> -d --name urep-app \
+  <span class="flag">-e</span> <span class="cmd">UREP_TOKEN</span>=<span class="str">'<span data-token>9cd1f4c1eee8049b6f5da0ed36773db4</span>'</span> \
+  <span class="flag">-e</span> <span class="cmd">UREP_TAG</span>=<span class="str">nginx</span> \
+  <span class="flag">-e</span> <span class="cmd">UREP_PATH</span>=<span class="str">/urep/app.yaml</span> \
+  <span class="flag">-e</span> <span class="cmd">UREP_POST_HOOK</span>=<span class="str">'nginx -s reload'</span> \
+  <span class="flag">-v</span> <span class="str">/home/app/app.yaml:/urep/app.yaml</span> \
+  <span class="flag">-v</span> <span class="str">urep-state:/var/lib/urep</span> \
+  <span class="str">ghcr.io/nelebadnjak/urep:0.1</span></code></pre>
         </div>
       </div>
     </section>
