@@ -25,6 +25,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#use-cases">Use cases</a>
+      <a href="#install">Install</a>
       <a href="#quickstart">Quick start</a>
       <a href="https://github.com/nelebadnjak/urep/blob/master/docs/spec.md" target="_blank" rel="noopener">Spec</a>
       <a class="nav-cta" href="https://github.com/nelebadnjak/urep#readme" target="_blank" rel="noopener">Get uRep</a>
@@ -246,6 +247,49 @@
       </p>
     </section>
 
+    <section class="section" id="install">
+      <p class="eyebrow">Install</p>
+      <h2>One command, either way.</h2>
+      <p class="section-intro">
+        uRep is a single Python package. Install it with <code>pip</code>, or
+        pull the prebuilt container image if you would rather keep the host
+        clean. Both give you the same <code>urep</code> agent.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="code-card" aria-label="Install with pip">
+          <div class="code-head">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="code-title">pip · Python 3.12</span>
+            <button class="copy-btn" type="button" data-copy aria-label="Copy pip command">
+              <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <pre><code><span class="cmd">pip</span> <span class="flag">install</span> <span class="str">"git+https://github.com/nelebadnjak/urep.git"</span> \
+     <span class="flag">--break-system-packages</span></code></pre>
+        </div>
+
+        <div class="code-card" aria-label="Install with Docker">
+          <div class="code-head">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="code-title">Docker</span>
+            <button class="copy-btn" type="button" data-copy aria-label="Copy docker command">
+              <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <pre><code><span class="cmd">docker</span> <span class="flag">pull</span> <span class="str">ghcr.io/nelebadnjak/urep:0.1</span></code></pre>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="quickstart">
       <p class="eyebrow">Quick start</p>
       <div class="split">
@@ -268,7 +312,7 @@
         <div class="code-card">
           <div class="code-head">
             <span class="lights"><i></i><i></i><i></i></span>
-            <span>multiple nodes</span>
+            <span class="code-title">multiple nodes</span>
           </div>
 <pre><code><span class="comment"># node A — 10.0.0.11</span>
 <span class="cmd">urep</span> <span class="flag">--token</span> <span class="str">'<span data-token>cluster-secret</span>'</span> \
@@ -382,7 +426,8 @@
         btn.addEventListener('click', function () {
           var owner = btn.closest('.code-card');
           var panel = owner && owner.querySelector('.code-panel:not([hidden])');
-          var code = panel && panel.querySelector('code');
+          var scope = panel || owner;
+          var code = scope && scope.querySelector('code');
           if (!code) return;
 
           var text = code.innerText;

@@ -242,6 +242,8 @@ h1 .accent { color: var(--green); }
   min-width: 0;
 }
 
+.code-title { color: var(--muted); }
+
 .code-head .lights { display: flex; gap: 6px; }
 .code-head .lights i {
   width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong);
