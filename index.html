@@ -50,12 +50,20 @@
 
       <div class="code-card" aria-label="uRep quick start">
         <div class="code-head">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <div class="code-tabs" role="tablist" aria-label="setup mode">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="shell">Shell</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="docker">Docker</button>
+          <div class="code-head-left">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <div class="code-tabs" role="tablist" aria-label="setup mode">
+              <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-tab="shell">Shell</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="docker">Docker</button>
+            </div>
           </div>
-          <button class="copy-btn" type="button" data-copy aria-label="Copy command">Copy</button>
+          <button class="copy-btn" type="button" data-copy aria-label="Copy command">
+            <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+            </svg>
+            <span class="copy-label">Copy</span>
+          </button>
         </div>
         <div class="code-panel" data-panel="shell">
           <pre><code><span class="cmd">urep</span> <span class="flag">--token</span> <span class="str">'<span data-token>9cd1f4c1eee8049b6f5da0ed36773db4</span>'</span> \
@@ -378,12 +386,13 @@
           if (!code) return;
 
           var text = code.innerText;
+          var label = btn.querySelector('.copy-label') || btn;
           var done = function () {
-            var prev = btn.textContent;
-            btn.textContent = 'Copied';
+            var prev = label.textContent;
+            label.textContent = 'Copied';
             btn.classList.add('is-copied');
             setTimeout(function () {
-              btn.textContent = prev;
+              label.textContent = prev;
               btn.classList.remove('is-copied');
             }, 1400);
           };

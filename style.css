@@ -226,12 +226,20 @@ h1 .accent { color: var(--green); }
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 16px;
+  padding: 0 14px;
+  min-height: 46px;
   border-bottom: 1px solid var(--line);
   color: var(--muted-2);
   font-family: var(--mono);
   font-size: 0.76rem;
   letter-spacing: 0.02em;
+}
+
+.code-head-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
 }
 
 .code-head .lights { display: flex; gap: 6px; }
@@ -242,48 +250,66 @@ h1 .accent { color: var(--green); }
 .code-head .lights i:nth-child(2) { background: var(--amber); opacity: .8; }
 .code-head .lights i:nth-child(3) { background: var(--green); opacity: .8; }
 
-.code-tabs { display: flex; gap: 4px; }
+.code-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
 
 .code-tab {
   appearance: none;
-  border: 1px solid transparent;
+  position: relative;
+  border: 0;
   background: transparent;
   color: var(--muted-2);
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   letter-spacing: 0.02em;
-  padding: 4px 11px;
-  border-radius: 999px;
+  padding: 15px 14px;
   cursor: pointer;
-  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+  transition: color 160ms ease;
 }
 
 .code-tab:hover { color: var(--text); }
 
-.code-tab.is-active {
-  color: var(--green);
-  background: rgba(126, 231, 135, 0.09);
-  border-color: rgba(126, 231, 135, 0.2);
+.code-tab.is-active { color: var(--green); }
+
+.code-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
 }
 
 .copy-btn {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  margin-left: auto;
   border: 1px solid var(--line-strong);
   background: rgba(17, 25, 34, 0.55);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.72rem;
-  padding: 5px 11px;
+  font-size: 0.73rem;
+  letter-spacing: 0.02em;
+  padding: 6px 12px;
   border-radius: 8px;
   cursor: pointer;
-  transition: color 160ms ease, border-color 160ms ease;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
 }
 
+.copy-btn .copy-icon { flex: none; opacity: 0.85; }
 .copy-btn:hover { color: var(--text); border-color: var(--green-soft); }
-.copy-btn.is-copied { color: var(--green); border-color: var(--green-soft); }
+.copy-btn.is-copied {
+  color: var(--green);
+  border-color: var(--green-soft);
+  background: rgba(126, 231, 135, 0.08);
+}
 
 pre code [data-token] { font: inherit; }
 
